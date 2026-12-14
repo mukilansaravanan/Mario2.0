@@ -2,7 +2,7 @@
 
 A retro 8-bit side-scrolling platformer inspired by *Super Mario Bros*, built from scratch in a single self-contained HTML5 Canvas file with procedural pixel art and synthesized Web Audio chiptune music.
 
-🔗 **Play Live:** `https://<your-username>.github.io/<repo-name>/`
+🔗 **Play Live:https://mukilansaravanan.github.io/Mario2.0/
 
 ---
 
