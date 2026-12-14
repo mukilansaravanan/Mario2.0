@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Super Retro Bros - 8-Bit Platformer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Super World Bros - Italy, India &amp; Riga Christmas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         :root {
-            --nes-sky: #5c94fc;
-            --nes-red: #e52521;
-            --nes-green: #43b047;
-            --nes-yellow: #fbd000;
-            --nes-dark: #181818;
-            --cabinet-bg: #22242a;
+            --nes-sky: #4da6ff;
+            --nes-red: #c83e2b;
+            --nes-green: #2e7d32;
+            --nes-yellow: #f4c430;
+            --nes-dark: #1c1714;
+            --cabinet-bg: #2c221e;
         }
 
         * {
@@ -22,46 +22,52 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
+            touch-action: none;
         }
 
-        body {
+        html, body {
             margin: 0;
             padding: 0;
-            background-color: #121316;
+            width: 100vw;
+            height: 100dvh;
+            background-color: #181310;
             color: #ffffff;
             font-family: 'Press Start 2P', monospace;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            overflow: hidden;
         }
 
-        /* Arcade Cabinet Container */
+        /* Arcade Cabinet Container locked to 100dvh */
         #game-wrapper {
             position: relative;
             width: 100%;
-            max-width: 960px;
+            height: 100dvh;
+            max-width: 1040px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px;
+            justify-content: space-between;
+            padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+            gap: 6px;
         }
 
-        /* Top Utility Bar outside canvas */
+        /* Compact Top Utility Bar */
         #top-bar {
             width: 100%;
+            flex: 0 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            padding: 8px 14px;
+            padding: 6px 10px;
             background: var(--cabinet-bg);
-            border: 3px solid #3c404b;
-            border-radius: 10px;
-            box-shadow: 0 4px 0 #0b0c0e;
-            font-size: 11px;
+            border: 2px solid #8c6d46;
+            border-radius: 8px;
+            box-shadow: 0 3px 0 #120d0a;
+            font-size: 10px;
+            z-index: 20;
         }
 
         .brand-title {
@@ -69,63 +75,104 @@
             text-shadow: 2px 2px 0 #b82500;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            white-space: nowrap;
         }
 
         .top-controls {
             display: flex;
-            gap: 10px;
+            gap: 6px;
+            align-items: center;
         }
 
         .retro-btn {
             font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
-            padding: 8px 12px;
+            font-size: 9px;
+            padding: 6px 9px;
             background: linear-gradient(180deg, #ff5252 0%, #c62828 100%);
             color: white;
             border: 2px solid #ffffff;
             border-radius: 6px;
-            box-shadow: 0 3px 0 #7f0000;
+            box-shadow: 0 2px 0 #7f0000;
             cursor: pointer;
-            transition: transform 0.08s ease, box-shadow 0.08s ease;
-        }
-
-        .retro-btn:hover {
-            filter: brightness(1.1);
+            transition: transform 0.08s ease;
+            white-space: nowrap;
         }
 
         .retro-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 0 0 #7f0000;
+            transform: translateY(2px);
+            box-shadow: none;
         }
 
         .retro-btn.green {
             background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
-            box-shadow: 0 3px 0 #1b5e20;
-        }
-
-        .retro-btn.green:active {
-            box-shadow: 0 0 0 #1b5e20;
+            box-shadow: 0 2px 0 #1b5e20;
         }
 
         .retro-btn.blue {
             background: linear-gradient(180deg, #42a5f5 0%, #1565c0 100%);
-            box-shadow: 0 3px 0 #0d47a1;
+            box-shadow: 0 2px 0 #0d47a1;
         }
 
-        .retro-btn.blue:active {
-            box-shadow: 0 0 0 #0d47a1;
+        .retro-btn.gray {
+            background: linear-gradient(180deg, #6b7280 0%, #374151 100%);
+            box-shadow: 0 2px 0 #1f2937;
         }
 
-        /* Screen Viewport with CRT Bezel */
+        .retro-btn.gold {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: #181818;
+            box-shadow: 0 2px 0 #78350f;
+        }
+
+        /* Dismissible Portrait Rotate Hint Banner */
+        #rotate-hint {
+            width: 100%;
+            flex: 0 0 auto;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 8px;
+            color: #fbd000;
+            gap: 8px;
+        }
+
+        #rotate-hint button {
+            background: transparent;
+            border: 1px solid #94a3b8;
+            color: #fff;
+            font-family: inherit;
+            font-size: 8px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Screen Viewport Stage: Adapts cleanly to remaining vertical space */
+        #stage-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
         #screen-container {
             position: relative;
-            width: 100%;
+            height: 100%;
+            width: auto;
+            max-width: 100%;
             aspect-ratio: 16 / 10;
             background: #000;
-            border: 6px solid #3c404b;
-            border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(0,0,0,0.5);
+            border: 4px solid #3c404b;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
             overflow: hidden;
         }
 
@@ -154,13 +201,13 @@
         .modal-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.78);
+            background: rgba(0, 0, 0, 0.8);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 20px;
+            padding: 12px;
             z-index: 10;
             backdrop-filter: blur(2px);
         }
@@ -169,139 +216,315 @@
             display: none !important;
         }
 
-        .title-logo {
+        /* =========================================================
+           VINTAGE 1985 MARIO HOME PAGE & STORY ATTRACT SCREEN
+           ========================================================= */
+        #start-screen {
+            background: linear-gradient(180deg, rgba(16, 24, 48, 0.55) 0%, rgba(16, 24, 48, 0.78) 100%);
+            justify-content: space-between;
+            padding: clamp(10px, 2.2vh, 20px) 14px;
+            backdrop-filter: none;
+        }
+
+        .vintage-marquee {
             background: #c84c0c;
             border: 4px solid #fcbcb0;
-            box-shadow: 6px 6px 0 #000000;
-            padding: 18px 28px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            animation: floatLogo 2.2s ease-in-out infinite;
+            box-shadow: 0 0 0 3px #000000, 6px 6px 0 #000000;
+            padding: clamp(8px, 1.8vh, 14px) clamp(14px, 3vw, 26px);
+            position: relative;
+            animation: floatLogo 2.4s ease-in-out infinite;
         }
 
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+        .vintage-marquee::before,
+        .vintage-marquee::after {
+            content: '■';
+            position: absolute;
+            top: 4px;
+            font-size: 8px;
+            color: #000000;
         }
+        .vintage-marquee::before { left: 6px; }
+        .vintage-marquee::after { right: 6px; }
 
-        .title-logo h1 {
+        .vintage-marquee h1 {
             margin: 0;
-            font-size: clamp(18px, 4vw, 34px);
+            font-size: clamp(15px, 3.4vw, 29px);
             color: #fcbcb0;
             text-shadow: 3px 3px 0 #000000;
-            line-height: 1.3;
+            letter-spacing: 1px;
+            line-height: 1.25;
         }
 
-        .title-logo p {
-            margin: 10px 0 0;
-            font-size: clamp(9px, 1.8vw, 12px);
+        .vintage-marquee .edition-tag {
+            margin: 6px 0 0;
+            font-size: clamp(7px, 1.3vw, 10px);
             color: #fbd000;
-            text-shadow: 2px 2px 0 #000;
+            text-shadow: 2px 2px 0 #000000;
         }
 
-        .controls-guide {
-            background: rgba(24, 24, 24, 0.9);
-            border: 2px solid #555;
-            border-radius: 8px;
-            padding: 12px 18px;
-            margin-bottom: 22px;
-            font-size: clamp(8px, 1.5vw, 11px);
-            line-height: 1.9;
-            color: #e0e0e0;
+        /* Vintage RPG/NES Story Scroll Box */
+        .story-box {
+            width: 100%;
+            max-width: 620px;
+            background: #000000;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #000000, 4px 4px 0 rgba(0, 0, 0, 0.85);
+            padding: 9px 14px;
+            text-align: left;
+            position: relative;
         }
 
-        .key-badge {
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(7px, 1.2vw, 9px);
+            color: #fbd000;
+            border-bottom: 2px dashed #4b5563;
+            padding-bottom: 5px;
+            margin-bottom: 7px;
+        }
+
+        #story-text {
+            margin: 0;
+            min-height: 2.8em;
+            font-size: clamp(8px, 1.45vw, 11px);
+            line-height: 1.55;
+            color: #ffffff;
+        }
+
+        .story-cursor {
             display: inline-block;
-            background: #333;
-            border: 1px solid #888;
-            border-bottom-width: 3px;
-            border-radius: 4px;
-            padding: 2px 6px;
             color: #fbd000;
+            animation: blinkCursor 0.7s steps(2) infinite;
+        }
+
+        @keyframes blinkCursor {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .home-menu-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 620px;
+        }
+
+        .select-prompt {
+            font-size: clamp(8px, 1.4vw, 10px);
+            color: #fbd000;
+            text-shadow: 2px 2px 0 #000000;
+            margin: 0;
+        }
+
+        .level-select-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .stage-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(7px, 1.3vw, 10px);
+            padding: 9px 11px;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 0;
+            box-shadow: 3px 3px 0 #000000;
+            cursor: pointer;
+            transition: transform 0.08s ease;
+        }
+
+        .stage-btn:hover {
+            filter: brightness(1.15);
+            border-color: #fbd000;
+        }
+
+        .stage-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #000000;
+        }
+
+        .stage-btn.easy {
+            background: #2e7d32;
+        }
+
+        .stage-btn.medium {
+            background: #d97706;
+        }
+
+        .stage-btn.hard {
+            background: #b91c1c;
         }
 
         .start-btn-large {
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(14px, 2.5vw, 20px);
-            padding: 16px 32px;
-            background: linear-gradient(180deg, #fbd000 0%, #f57f17 100%);
-            color: #181818;
-            border: 4px solid #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 6px 0 #b82500;
+            font-size: clamp(10px, 1.8vw, 14px);
+            padding: 11px 20px;
+            background: #fbd000;
+            color: #000000;
+            border: 3px solid #ffffff;
+            border-radius: 0;
+            box-shadow: 4px 4px 0 #000000;
             cursor: pointer;
             animation: pulseBtn 1.4s infinite;
         }
 
         .start-btn-large:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #b82500;
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 #000000;
+        }
+
+        .modal-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .controls-guide {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #6b7280;
+            padding: 6px 10px;
+            font-size: clamp(6px, 1.15vw, 9px);
+            line-height: 1.7;
+            color: #e5e7eb;
+            width: 100%;
+            max-width: 620px;
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: #1f2937;
+            border: 1px solid #9ca3af;
+            border-bottom-width: 2px;
+            padding: 1px 4px;
+            color: #fbd000;
+        }
+
+        .title-logo {
+            background: #9e2a2b;
+            border: 3px solid #f4e8c1;
+            box-shadow: 4px 4px 0 #1c1714;
+            padding: 12px 18px;
+            margin-bottom: 14px;
+            animation: floatLogo 2.2s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .title-logo h1 {
+            margin: 0;
+            font-size: clamp(14px, 3.2vw, 28px);
+            color: #fcbcb0;
+            text-shadow: 2px 2px 0 #000000;
+            line-height: 1.3;
+        }
+
+        .title-logo p {
+            margin: 8px 0 0;
+            font-size: clamp(8px, 1.5vw, 11px);
+            color: #fbd000;
+            text-shadow: 1px 1px 0 #000;
         }
 
         @keyframes pulseBtn {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
+            50% { transform: scale(1.03); }
         }
 
-        /* On-Screen Mobile / Touch Controls */
+        /* Ergonomic Multi-Touch Controller Deck */
         #touch-controls {
             width: 100%;
+            flex: 0 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 12px;
-            padding: 6px 10px;
+            padding: 6px 12px 4px;
             gap: 10px;
+            z-index: 15;
         }
 
-        .dpad-group, .action-group {
-            display: flex;
-            gap: 12px;
+        #touch-controls.deck-hidden {
+            display: none !important;
+        }
+
+        .dpad-cluster {
+            display: grid;
+            grid-template-columns: repeat(3, 52px);
+            grid-template-rows: 52px 44px;
+            gap: 6px;
             align-items: center;
+            justify-items: center;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 14px;
+            align-items: flex-end;
+            padding-bottom: 4px;
         }
 
         .touch-btn {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
             background: radial-gradient(circle at 30% 30%, #4a4e5a, #23262e);
-            border: 3px solid #6b7280;
-            box-shadow: 0 5px 0 #111317, inset 0 2px 4px rgba(255,255,255,0.2);
+            border: 2px solid #6b7280;
+            box-shadow: 0 4px 0 #111317, inset 0 2px 4px rgba(255,255,255,0.2);
             color: #fff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 16px;
+            font-size: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            touch-action: manipulation;
         }
 
-        .touch-btn:active, .touch-btn.pressed {
-            transform: translateY(4px);
+        .touch-btn.pressed {
+            transform: translateY(3px);
             box-shadow: 0 1px 0 #111317;
-            filter: brightness(1.25);
+            filter: brightness(1.3);
+            border-color: #fbd000;
+        }
+
+        .touch-btn.dpad-down {
+            grid-column: 2;
+            grid-row: 2;
+            height: 42px;
+            font-size: 11px;
         }
 
         .touch-btn.btn-a {
-            width: 64px;
-            height: 64px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c);
             border-color: #ffcdd2;
-            box-shadow: 0 5px 0 #5c0000;
+            box-shadow: 0 4px 0 #5c0000;
+            margin-bottom: 10px;
         }
 
         .touch-btn.btn-b {
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #ffca28, #e65100);
             border-color: #fff9c4;
-            box-shadow: 0 5px 0 #6d2600;
+            box-shadow: 0 4px 0 #6d2600;
             font-size: 13px;
         }
 
         .btn-label {
-            font-size: 8px;
+            font-size: 7px;
             color: #9ca3af;
             text-align: center;
             margin-top: 4px;
@@ -313,33 +536,147 @@
             align-items: center;
         }
 
-        @media (min-width: 820px) {
+        /* =========================================================
+           RESPONSIVE BREAKPOINTS (MOBILE PORTRAIT, LANDSCAPE, PC)
+           ========================================================= */
+
+        /* 1. Desktop / Laptop with Fine Pointer (> 900px) */
+        @media (pointer: fine) and (min-width: 901px) {
+            #game-wrapper {
+                justify-content: center;
+                padding: 10px 16px;
+            }
+            #screen-container {
+                max-height: calc(100dvh - 64px);
+            }
             #touch-controls {
-                max-width: 720px;
-                opacity: 0.85;
+                display: none;
             }
-            .touch-btn {
-                width: 50px;
-                height: 50px;
+            #touch-controls.force-visible {
+                display: flex;
+                max-width: 680px;
             }
-            .touch-btn.btn-a, .touch-btn.btn-b {
-                width: 54px;
-                height: 54px;
+            #touch-controls.force-visible ~ #stage-area #screen-container,
+            body.show-pad #screen-container {
+                max-height: calc(100dvh - 185px);
             }
         }
 
-        @media (max-width: 500px) {
-            #top-bar {
-                font-size: 9px;
-                padding: 6px 8px;
+        /* 2. Mobile / Tablet Portrait Mode */
+        @media (orientation: portrait) and (max-width: 900px) {
+            #game-wrapper {
+                justify-content: space-between;
+                padding-bottom: max(14px, env(safe-area-inset-bottom));
             }
-            .retro-btn {
-                font-size: 8px;
-                padding: 6px 8px;
+            #rotate-hint:not(.dismissed) {
+                display: flex;
+            }
+            #stage-area {
+                flex: 0 1 auto;
+                width: 100%;
+                height: auto;
+            }
+            #screen-container {
+                width: 100%;
+                height: auto;
+                max-height: 52dvh;
+            }
+            #touch-controls {
+                flex: 1 0 auto;
+                align-items: center;
+                padding: 8px 10px;
+            }
+            .dpad-cluster {
+                grid-template-columns: repeat(3, 56px);
+                grid-template-rows: 56px 46px;
             }
             .touch-btn {
+                width: 56px;
+                height: 56px;
+            }
+            .touch-btn.btn-a {
+                width: 66px;
+                height: 66px;
+            }
+            .touch-btn.btn-b {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* 3. Mobile / Tablet Landscape Mode (Full Viewport + Translucent Corner Controls) */
+        @media (orientation: landscape) and (max-height: 560px) {
+            #game-wrapper {
+                max-width: 100vw;
+                padding: 0;
+                gap: 0;
+            }
+            #top-bar {
+                position: fixed;
+                top: max(6px, env(safe-area-inset-top));
+                right: max(10px, env(safe-area-inset-right));
+                left: auto;
+                width: auto;
+                background: rgba(24, 26, 32, 0.72);
+                backdrop-filter: blur(4px);
+                padding: 4px 8px;
+                border-width: 1px;
+                box-shadow: none;
+            }
+            #top-bar .brand-title {
+                display: none;
+            }
+            #stage-area {
+                width: 100vw;
+                height: 100dvh;
+            }
+            #screen-container {
+                width: 100vw;
+                height: 100dvh;
+                max-width: 100vw;
+                max-height: 100dvh;
+                aspect-ratio: auto;
+                border: none;
+                border-radius: 0;
+            }
+            #touch-controls {
+                position: fixed;
+                bottom: max(8px, env(safe-area-inset-bottom));
+                left: 0;
+                right: 0;
+                padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+                pointer-events: none;
+            }
+            .dpad-cluster, .action-group {
+                pointer-events: auto;
+                opacity: 0.68;
+            }
+            .touch-btn {
+                width: 48px;
+                height: 48px;
+                backdrop-filter: blur(2px);
+            }
+            .touch-btn.dpad-down {
+                height: 38px;
+            }
+            .touch-btn.btn-a {
+                width: 56px;
+                height: 56px;
+            }
+            .touch-btn.btn-b {
                 width: 52px;
                 height: 52px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #top-bar {
+                font-size: 8px;
+                padding: 5px 7px;
+            }
+            .retro-btn {
+                font-size: 7px;
+                padding: 5px 6px;
             }
         }
     </style>
@@ -350,78 +687,102 @@
     <!-- Top Arcade Header -->
     <div id="top-bar">
         <div class="brand-title">
-            <span>🍄 SUPER RETRO BROS</span>
+            <span id="brand-label">🌍 SUPER WORLD BROS</span>
         </div>
         <div class="top-controls">
-            <button id="btn-mute" class="retro-btn blue" title="Toggle Sound">🔊 SFX: ON</button>
-            <button id="btn-pause" class="retro-btn green" title="Pause Game">⏸ PAUSE</button>
-            <button id="btn-restart" class="retro-btn" title="Restart Level">↺ RESET</button>
+            <button id="btn-home" class="retro-btn gold" title="Return to Home Page">🏠 HOME</button>
+            <button id="btn-pad" class="retro-btn gray" title="Toggle On-Screen Pad">🎮 PAD</button>
+            <button id="btn-mute" class="retro-btn blue" title="Toggle Sound">🔊 ON</button>
+            <button id="btn-pause" class="retro-btn green" title="Pause Game">⏸</button>
+            <button id="btn-restart" class="retro-btn" title="Restart Level">↺</button>
         </div>
+    </div>
+
+    <!-- Dismissible Portrait Rotate Hint -->
+    <div id="rotate-hint">
+        <span>📱 TIP: ROTATE FOR FULLSCREEN LANDSCAPE</span>
+        <button id="btn-dismiss-rotate" aria-label="Dismiss Tip">✕</button>
     </div>
 
     <!-- Main Game Viewport -->
-    <div id="screen-container">
-        <canvas id="gameCanvas"></canvas>
-        <div id="crt-overlay"></div>
+    <div id="stage-area">
+        <div id="screen-container">
+            <canvas id="gameCanvas"></canvas>
+            <div id="crt-overlay"></div>
 
-        <!-- Start Screen Overlay -->
-        <div id="start-screen" class="modal-overlay">
-            <div class="title-logo">
-                <h1>SUPER RETRO BROS.</h1>
-                <p>★ 8-BIT EDITION • WORLD 1-1 & 1-2 ★</p>
-            </div>
-            <div class="controls-guide">
-                <div><span class="key-badge">←</span> <span class="key-badge">→</span> or <span class="key-badge">A</span> <span class="key-badge">D</span> : Move</div>
-                <div><span class="key-badge">SPACE</span> / <span class="key-badge">W</span> / <span class="key-badge">↑</span> : Jump (Hold for Higher!)</div>
-                <div><span class="key-badge">SHIFT</span> / <span class="key-badge">Z</span> : Sprint &amp; Kick Shells</div>
-                <div><span class="key-badge">↓</span> / <span class="key-badge">S</span> : Enter Warp Pipes</div>
-            </div>
-            <button id="btn-start" class="start-btn-large">▶ 1 PLAYER GAME</button>
-        </div>
+            <!-- Vintage 1985 Mario Home Page & Story Attract Overlay -->
+            <div id="start-screen" class="modal-overlay">
+                <div class="vintage-marquee">
+                    <h1>SUPER WORLD BROS.</h1>
+                    <p class="edition-tag">© 1985 VINTAGE WORLD TOUR EDITION</p>
+                </div>
 
-        <!-- Pause Screen Overlay -->
-        <div id="pause-screen" class="modal-overlay hidden">
-            <div class="title-logo" style="background: #1565c0; border-color: #90caf9;">
-                <h1 style="color: #fff;">PAUSED</h1>
-                <p>TAKE A BREATHER, HERO!</p>
-            </div>
-            <button id="btn-resume" class="start-btn-large">▶ RESUME</button>
-        </div>
+                <!-- Animated Story Typewriter Box -->
+                <div class="story-box">
+                    <div class="story-header">
+                        <span id="story-chapter">CHAPTER 1: THE GOLDEN CROWN</span>
+                        <span id="story-page">1/4</span>
+                    </div>
+                    <p id="story-text">KING KOOPA STOLE THE WORLD STARS!<span class="story-cursor">▼</span></p>
+                </div>
 
-        <!-- Game Over / Victory Screen Overlay -->
-        <div id="end-screen" class="modal-overlay hidden">
-            <div id="end-banner" class="title-logo">
-                <h1 id="end-title">GAME OVER</h1>
-                <p id="end-subtitle">FINAL SCORE: 000000</p>
+                <!-- Stage Selector & Start Trigger -->
+                <div class="home-menu-panel">
+                    <p class="select-prompt">▼ SELECT YOUR WORLD STAGE ▼</p>
+                    <div class="level-select-row">
+                        <button id="btn-start-easy" class="stage-btn easy">1-1 🇮🇹 ITALY (EASY)</button>
+                        <button id="btn-start-medium" class="stage-btn medium">2-1 🇮🇳 INDIA (MED)</button>
+                        <button id="btn-start-hard" class="stage-btn hard">3-1 🇱🇻 RIGA (HARD)</button>
+                    </div>
+                    <button id="btn-start" class="start-btn-large">▶ 1 PLAYER WORLD TOUR</button>
+                </div>
+
+                <div class="controls-guide" id="controls-guide-text">
+                    <div><span class="key-badge">←</span><span class="key-badge">→</span> MOVE &nbsp;|&nbsp; <span class="key-badge">SPACE</span>/<span class="key-badge">W</span> JUMP &nbsp;|&nbsp; <span class="key-badge">SHIFT</span> RUN &nbsp;|&nbsp; <span class="key-badge">↓</span> PIPE</div>
+                </div>
             </div>
-            <button id="btn-play-again" class="start-btn-large">↺ PLAY AGAIN</button>
+
+            <!-- Pause Screen Overlay -->
+            <div id="pause-screen" class="modal-overlay hidden">
+                <div class="title-logo" style="background: #1565c0; border-color: #90caf9;">
+                    <h1 style="color: #fff;">PAUSED</h1>
+                    <p>TAKE A BREATHER, HERO!</p>
+                </div>
+                <div class="modal-btn-row">
+                    <button id="btn-resume" class="start-btn-large">▶ RESUME</button>
+                    <button id="btn-pause-home" class="start-btn-large" style="background: #e5e7eb;">🏠 HOME</button>
+                </div>
+            </div>
+
+            <!-- Game Over / Victory Screen Overlay -->
+            <div id="end-screen" class="modal-overlay hidden">
+                <div id="end-banner" class="title-logo">
+                    <h1 id="end-title">GAME OVER</h1>
+                    <p id="end-subtitle">FINAL SCORE: 000000</p>
+                </div>
+                <div class="modal-btn-row">
+                    <button id="btn-play-again" class="start-btn-large">↺ PLAY AGAIN</button>
+                    <button id="btn-end-home" class="start-btn-large" style="background: #e5e7eb;">🏠 HOME</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Responsive Touch / Mouse Controls Outside Canvas -->
+    <!-- Ergonomic Multi-Touch / Pointer Controller Deck -->
     <div id="touch-controls">
-        <div class="dpad-group">
-            <div class="btn-wrap">
-                <button class="touch-btn" id="touch-left" aria-label="Move Left">◀</button>
-                <span class="btn-label">LEFT</span>
-            </div>
-            <div class="btn-wrap">
-                <button class="touch-btn" id="touch-down" aria-label="Crouch or Pipe">▼</button>
-                <span class="btn-label">PIPE</span>
-            </div>
-            <div class="btn-wrap">
-                <button class="touch-btn" id="touch-right" aria-label="Move Right">▶</button>
-                <span class="btn-label">RIGHT</span>
-            </div>
+        <div class="dpad-cluster" id="dpad-zone">
+            <button class="touch-btn" id="touch-left" data-key="left" style="grid-column: 1; grid-row: 1;" aria-label="Move Left">◀</button>
+            <button class="touch-btn" id="touch-right" data-key="right" style="grid-column: 3; grid-row: 1;" aria-label="Move Right">▶</button>
+            <button class="touch-btn dpad-down" id="touch-down" data-key="down" aria-label="Crouch or Pipe">▼</button>
         </div>
 
         <div class="action-group">
             <div class="btn-wrap">
-                <button class="touch-btn btn-b" id="touch-run" aria-label="Run">B</button>
+                <button class="touch-btn btn-b" id="touch-run" data-key="run" aria-label="Sprint">B</button>
                 <span class="btn-label">RUN</span>
             </div>
             <div class="btn-wrap">
-                <button class="touch-btn btn-a" id="touch-jump" aria-label="Jump">A</button>
+                <button class="touch-btn btn-a" id="touch-jump" data-key="jump" aria-label="Jump">A</button>
                 <span class="btn-label">JUMP</span>
             </div>
         </div>
@@ -917,9 +1278,10 @@ const TILE_SIZE = 32;
 
 const LEVELS = [
     {
-        name: "1-1",
-        theme: "overworld",
-        bgColor: "#5c94fc",
+        name: "1-1 ITALY",
+        difficulty: "EASY",
+        theme: "italy",
+        bgColor: "#58a6ff",
         time: 400,
         nextLevel: 1,
         map: [
@@ -941,52 +1303,94 @@ const LEVELS = [
         ],
         enemies: [
             { type: 'goomba', x: 22, y: 12 },
-            { type: 'goomba', x: 42, y: 12 },
-            { type: 'goomba', x: 52, y: 12 },
+            { type: 'goomba', x: 44, y: 12 },
             { type: 'goomba', x: 54, y: 12 },
             { type: 'koopa',  x: 68, y: 11.5 },
-            { type: 'goomba', x: 82, y: 7 },
-            { type: 'goomba', x: 85, y: 7 },
+            { type: 'goomba', x: 83, y: 7 },
             { type: 'goomba', x: 105, y: 12 },
             { type: 'koopa',  x: 112, y: 11.5 },
-            { type: 'goomba', x: 122, y: 12 },
-            { type: 'goomba', x: 124, y: 12 }
+            { type: 'goomba', x: 123, y: 12 }
         ]
     },
     {
-        name: "1-2",
-        theme: "underground",
-        bgColor: "#0c0c14",
-        time: 400,
-        nextLevel: -1, // Victory!
+        name: "2-1 INDIA",
+        difficulty: "MEDIUM",
+        theme: "india",
+        bgColor: "#f59e0b",
+        time: 360,
+        nextLevel: 2,
         map: [
-            "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "B                                                                                                                                                      B",
-            "B                                                                                                                                                      B",
-            "B                                        C C C C C                                        BBBBBBBBBBBB                                                 B",
-            "B                                       BBBBBBBBBBB                                                                  C  C  C                           B",
-            "B                 ?   M   ?                                                                                         SSSSSSSS                           B",
-            "B                                                                  B?B?B                                                                               B",
-            "B                                                                                                                                         F            B",
-            "B                                                                                                                                         F            B",
-            "B                                  []                []                                              []                                   F    KKKKK   B",
-            "B                                  {}       []       {}                                              {}                        S          F    KKKKK   B",
-            "B                                  {}       {}       {}                 B?B                          {}                       SS          F    KKKKK   B",
-            "B                                  {}       {}       {}                                              {}                      SSS          F    KKKKK   B",
-            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+            "                                                                                                                                                            ",
+            "                                                                                                                                                            ",
+            "                                                                                                                                                            ",
+            "                                                                   C C C C                                        C  C  C                                   ",
+            "                                                                  BBBBBBBBB                                      BBBBBBBBB                                  ",
+            "                                                                                                                                                            ",
+            "                                           B?B                                        B?B?B                                                                 ",
+            "                                                                                                                                          F                 ",
+            "                    ?   BMB?B                                                                            ?   ?   ?                        F                 ",
+            "                                                    []                   []                                                       S       F         KKKKK   ",
+            "                                   []               {}         []        {}                   []                                 SS       F         KKKKK   ",
+            "                                   {}               {}         {}        {}                   {}               B?B              SSS       F         KKKKK   ",
+            "                                   {}               {}         {}        {}                   {}                               SSSS       F         KKKKK   ",
+            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
         ],
         enemies: [
-            { type: 'goomba', x: 18, y: 12 },
-            { type: 'koopa',  x: 28, y: 11.5 },
-            { type: 'goomba', x: 44, y: 3 },
-            { type: 'goomba', x: 48, y: 3 },
-            { type: 'goomba', x: 66, y: 12 },
-            { type: 'goomba', x: 68, y: 12 },
-            { type: 'koopa',  x: 84, y: 11.5 },
-            { type: 'goomba', x: 96, y: 12 },
-            { type: 'goomba', x: 115, y: 12 },
-            { type: 'koopa',  x: 120, y: 11.5 }
+            { type: 'goomba', x: 19, y: 12 },
+            { type: 'koopa',  x: 31, y: 11.5 },
+            { type: 'goomba', x: 48, y: 12 },
+            { type: 'goomba', x: 50, y: 12 },
+            { type: 'koopa',  x: 67, y: 3 },
+            { type: 'goomba', x: 75, y: 12 },
+            { type: 'koopa',  x: 87, y: 11.5 },
+            { type: 'goomba', x: 100, y: 12 },
+            { type: 'goomba', x: 102, y: 12 },
+            { type: 'koopa',  x: 114, y: 3 },
+            { type: 'goomba', x: 124, y: 12 },
+            { type: 'koopa',  x: 128, y: 11.5 }
+        ]
+    },
+    {
+        name: "3-1 RIGA XMAS",
+        difficulty: "HARD",
+        theme: "riga",
+        bgColor: "#0f172a",
+        time: 320,
+        nextLevel: -1, // Grand Victory!
+        map: [
+            "                                                                                                                                                            ",
+            "                                                                                                                                                            ",
+            "                                                                                                                                                            ",
+            "                                                C  C  C                                          C  C  C                                                    ",
+            "                                               BBBBBBBBB                                        BBBBBBBBB                                                   ",
+            "                                                                        B?B?B                                                                               ",
+            "                              B?B                                                                                      B?B                                  ",
+            "                                                                                                                                          F                 ",
+            "                 ?   BMB                                                                                ?   ?                             F                 ",
+            "                                         []               []                      []                                              S       F         KKKKK   ",
+            "                         []              {}      []       {}             []       {}                     []                      SS       F         KKKKK   ",
+            "                         {}              {}      {}       {}             {}       {}                     {}         B?B         SSS       F         KKKKK   ",
+            "                         {}              {}      {}       {}             {}       {}                     {}                    SSSS       F         KKKKK   ",
+            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGG"
+        ],
+        enemies: [
+            { type: 'goomba', x: 17, y: 12 },
+            { type: 'koopa',  x: 22, y: 11.5 },
+            { type: 'goomba', x: 34, y: 12 },
+            { type: 'goomba', x: 36, y: 12 },
+            { type: 'koopa',  x: 45, y: 11.5 },
+            { type: 'goomba', x: 52, y: 3 },
+            { type: 'koopa',  x: 64, y: 11.5 },
+            { type: 'goomba', x: 76, y: 12 },
+            { type: 'goomba', x: 78, y: 12 },
+            { type: 'koopa',  x: 86, y: 11.5 },
+            { type: 'goomba', x: 100, y: 3 },
+            { type: 'koopa',  x: 112, y: 11.5 },
+            { type: 'goomba', x: 122, y: 12 },
+            { type: 'goomba', x: 124, y: 12 },
+            { type: 'koopa',  x: 128, y: 11.5 }
         ]
     }
 ];
@@ -1070,14 +1474,14 @@ class Player {
             }
             return;
         }
-
-        if (this.invulnTimer > 0) this.invulnTimer--;
-
-        // Horizontal Movement Physics
+        // Horizontal Movement Physics (Icy cobbles in Riga Christmas Market!)
+        const isIcy = level.theme === 'riga';
         const isRunning = input.run;
         const maxSpeed = isRunning ? 6.2 : 4.1;
-        const accel = this.grounded ? (isRunning ? 0.38 : 0.28) : 0.22;
-        const friction = this.grounded ? 0.84 : 0.94;
+        const accel = this.grounded
+            ? (isIcy ? (isRunning ? 0.24 : 0.18) : (isRunning ? 0.38 : 0.28))
+            : 0.22;
+        const friction = this.grounded ? (isIcy ? 0.945 : 0.84) : 0.94;
 
         if (input.left) {
             this.vx -= accel;
@@ -1126,15 +1530,15 @@ class Player {
         this.y += this.vy;
         this.resolveTileCollisions(level, game, 'y');
 
-        // Warp Pipe Check (Press Down on 'P' tile)
-        if (input.down && this.grounded && level.theme === 'overworld') {
+        // Warp Pipe Check (Press Down on 'P' tile in Italy skips straight to India!)
+        if (input.down && this.grounded && level.theme === 'italy') {
             const centerCol = Math.floor((this.x + this.width / 2) / TILE_SIZE);
             const footRow = Math.floor((this.y + this.height + 2) / TILE_SIZE);
             const tileBelow = level.getTile(centerCol, footRow);
             if (tileBelow === 'P' || tileBelow === 'p') {
                 audio.sfxPipe();
-                game.addFloatingText(this.x, this.y - 10, "WARP ZONE!");
-                game.loadLevel(1, true); // Warp to underground 1-2 preserving state!
+                game.addFloatingText(this.x, this.y - 10, "WARP TO INDIA!");
+                game.loadLevel(1, true);
                 return;
             }
         }
@@ -1233,11 +1637,11 @@ class Player {
 }
 
 class Enemy {
-    constructor(type, x, y) {
+    constructor(type, x, y, speedMult = 1.0) {
         this.type = type; // 'goomba' or 'koopa'
         this.x = x;
         this.y = y;
-        this.vx = -1.1;
+        this.vx = -1.1 * speedMult;
         this.vy = 0;
         this.width = 28;
         this.height = type === 'koopa' ? 38 : 28;
@@ -1460,32 +1864,347 @@ class Level {
     }
 
     drawBackground(ctx, cameraX, viewWidth, viewHeight) {
-        ctx.fillStyle = this.bgColor;
-        ctx.fillRect(0, 0, viewWidth, viewHeight);
+        if (this.theme === 'italy') {
+            // ================================================================
+            // EASY LEVEL: ITALY (TUSCAN HILLS, ROMAN AQUEDUCTS & COLOSSEUM)
+            // ================================================================
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, viewHeight);
+            skyGrad.addColorStop(0, '#3b82f6');
+            skyGrad.addColorStop(0.65, '#93c5fd');
+            skyGrad.addColorStop(1, '#fde68a');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, viewWidth, viewHeight);
 
-        if (this.theme === 'overworld') {
-            // Decorative Parallax Hills & Clouds
-            const hillSpacing = 480;
-            const startHill = Math.floor(cameraX * 0.4 / hillSpacing) * hillSpacing;
-            for (let hx = startHill; hx < cameraX * 0.4 + viewWidth + hillSpacing; hx += hillSpacing) {
-                const screenX = Math.floor(hx - cameraX * 0.4);
-                // Green Hill
-                ctx.fillStyle = '#00a800';
+            const hillSpan = 560;
+            const startHill = Math.floor((cameraX * 0.2) / hillSpan) * hillSpan;
+            for (let hx = startHill; hx < cameraX * 0.2 + viewWidth + hillSpan; hx += hillSpan) {
+                const sx = Math.floor(hx - cameraX * 0.2);
+
+                // Tuscan Hills
+                ctx.fillStyle = '#4d7c3f';
                 ctx.beginPath();
-                ctx.arc(screenX + 80, 13 * TILE_SIZE, 64, Math.PI, 0);
+                ctx.arc(sx + 130, 13 * TILE_SIZE, 140, Math.PI, 0);
                 ctx.fill();
-                ctx.fillStyle = '#005800';
-                ctx.fillRect(screenX + 65, 13 * TILE_SIZE - 35, 8, 14);
-                ctx.fillRect(screenX + 90, 13 * TILE_SIZE - 25, 8, 14);
 
-                // Fluffy White Cloud
-                const cx = screenX + 200;
-                const cy = 65;
+                ctx.fillStyle = '#659b52';
+                ctx.beginPath();
+                ctx.arc(sx + 380, 13 * TILE_SIZE, 115, Math.PI, 0);
+                ctx.fill();
+
+                // Slender Italian Cypress Trees
+                const drawCypress = (cx, cy, h) => {
+                    ctx.fillStyle = '#2d4c24';
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy - h / 2, 7, h / 2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#3f6833';
+                    ctx.beginPath();
+                    ctx.ellipse(cx - 2, cy - h / 2, 3, h / 2 - 4, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                };
+                drawCypress(sx + 65, 13 * TILE_SIZE - 52, 54);
+                drawCypress(sx + 84, 13 * TILE_SIZE - 60, 62);
+                drawCypress(sx + 340, 13 * TILE_SIZE - 45, 48);
+
+                // Soft Sunlit Cumulus Clouds
+                const clx = sx + 210;
+                const cly = 56;
+                ctx.fillStyle = '#fffbeb';
+                ctx.fillRect(clx, cly, 74, 20);
+                ctx.fillRect(clx + 14, cly - 12, 46, 14);
+                ctx.fillStyle = '#dbeafe';
+                ctx.fillRect(clx + 4, cly + 16, 66, 4);
+            }
+
+            // Mid-ground Roman Aqueduct & Colosseum Ruins (0.45x Parallax)
+            const archSpan = 640;
+            const startArch = Math.floor((cameraX * 0.45) / archSpan) * archSpan;
+            for (let ax = startArch; ax < cameraX * 0.45 + viewWidth + archSpan; ax += archSpan) {
+                const sx = Math.floor(ax - cameraX * 0.45);
+                const groundY = 13 * TILE_SIZE;
+
+                // Roman Aqueduct (3 Classical Arches)
+                ctx.fillStyle = '#e7d7b9';
+                ctx.fillRect(sx + 40, groundY - 96, 192, 96);
+                ctx.fillStyle = '#cbb389';
+                ctx.fillRect(sx + 36, groundY - 102, 200, 8);
+                ctx.fillRect(sx + 36, groundY - 56, 200, 5);
+
+                for (let i = 0; i < 3; i++) {
+                    const archX = sx + 54 + i * 60;
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.fillRect(archX, groundY - 38, 36, 38);
+                    ctx.beginPath();
+                    ctx.arc(archX + 18, groundY - 38, 18, Math.PI, 0);
+                    ctx.fill();
+                    ctx.fillRect(archX + 6, groundY - 82, 24, 22);
+                    ctx.beginPath();
+                    ctx.arc(archX + 18, groundY - 82, 12, Math.PI, 0);
+                    ctx.fill();
+                }
+
+                // Distant Colosseum Silhouette
+                const colX = sx + 370;
+                ctx.fillStyle = '#d6c19c';
+                ctx.fillRect(colX, groundY - 88, 160, 88);
+                ctx.fillStyle = '#7dd3fc';
+                ctx.beginPath();
+                ctx.moveTo(colX + 115, groundY - 92);
+                ctx.lineTo(colX + 165, groundY - 92);
+                ctx.lineTo(colX + 165, groundY - 42);
+                ctx.closePath();
+                ctx.fill();
+                for (let r = 0; r < 2; r++) {
+                    for (let c = 0; c < 4; c++) {
+                        if (r === 0 && c === 3) continue;
+                        const wx = colX + 14 + c * 36;
+                        const wy = groundY - 72 + r * 40;
+                        ctx.fillStyle = '#8c7451';
+                        ctx.fillRect(wx, wy, 18, 24);
+                        ctx.beginPath();
+                        ctx.arc(wx + 9, wy, 9, Math.PI, 0);
+                        ctx.fill();
+                    }
+                }
+            }
+        } else if (this.theme === 'india') {
+            // ================================================================
+            // MEDIUM LEVEL: INDIA (TAJ MAHAL DOMES, PALACE ARCHES & PALMS)
+            // ================================================================
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, viewHeight);
+            skyGrad.addColorStop(0, '#1e3a8a');
+            skyGrad.addColorStop(0.45, '#ea580c');
+            skyGrad.addColorStop(0.85, '#fbbf24');
+            skyGrad.addColorStop(1, '#fef08a');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, viewWidth, viewHeight);
+
+            // Warm Glowing Golden Sun
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.arc(viewWidth * 0.72, 110, 42, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Distant Taj Mahal Marble Silhouette (0.2x Parallax)
+            const tajSpan = 620;
+            const startTaj = Math.floor((cameraX * 0.2) / tajSpan) * tajSpan;
+            const groundY = 13 * TILE_SIZE;
+            for (let tx = startTaj; tx < cameraX * 0.2 + viewWidth + tajSpan; tx += tajSpan) {
+                const sx = Math.floor(tx - cameraX * 0.2);
+
+                // White Marble Plinth
+                ctx.fillStyle = '#fffbeb';
+                ctx.fillRect(sx + 90, groundY - 18, 220, 18);
+
+                // Main Mausoleum Facade
+                ctx.fillStyle = '#fef3c7';
+                ctx.fillRect(sx + 125, groundY - 78, 150, 60);
+
+                // Central Onion Dome & Spire
+                ctx.beginPath();
+                ctx.arc(sx + 200, groundY - 82, 34, Math.PI * 0.9, Math.PI * 0.1);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(sx + 178, groundY - 104);
+                ctx.lineTo(sx + 200, groundY - 128);
+                ctx.lineTo(sx + 222, groundY - 104);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#d97706';
+                ctx.fillRect(sx + 199, groundY - 140, 2, 14);
+
+                // Side Smaller Domes
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.arc(sx + 148, groundY - 78, 15, Math.PI, 0);
+                ctx.arc(sx + 252, groundY - 78, 15, Math.PI, 0);
+                ctx.fill();
+
+                // 4 Slender Minarets
+                const minarets = [sx + 96, sx + 114, sx + 282, sx + 300];
+                minarets.forEach(mx => {
+                    ctx.fillStyle = '#fde68a';
+                    ctx.fillRect(mx, groundY - 106, 8, 88);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(mx - 2, groundY - 76, 12, 3);
+                    ctx.fillRect(mx - 2, groundY - 48, 12, 3);
+                });
+
+                // Central Pointed Mughal Archway (Iwan)
+                ctx.fillStyle = '#b45309';
+                ctx.fillRect(sx + 184, groundY - 58, 32, 40);
+                ctx.beginPath();
+                ctx.arc(sx + 200, groundY - 58, 16, Math.PI, 0);
+                ctx.fill();
+            }
+
+            // Mid-ground Red Sandstone Fort Wall & Tropical Palms (0.45x Parallax)
+            const fortSpan = 520;
+            const startFort = Math.floor((cameraX * 0.45) / fortSpan) * fortSpan;
+            for (let fx = startFort; fx < cameraX * 0.45 + viewWidth + fortSpan; fx += fortSpan) {
+                const sx = Math.floor(fx - cameraX * 0.45);
+                // Red Sandstone Rampart
+                ctx.fillStyle = '#9a3412';
+                ctx.fillRect(sx + 30, groundY - 54, 180, 54);
+                // Crenellations
+                for (let k = 0; k < 6; k++) {
+                    ctx.fillRect(sx + 34 + k * 30, groundY - 64, 18, 10);
+                }
+                // Scalloped Arch Openings
+                for (let k = 0; k < 3; k++) {
+                    ctx.fillStyle = '#fdba74';
+                    ctx.fillRect(sx + 50 + k * 54, groundY - 32, 24, 32);
+                    ctx.beginPath();
+                    ctx.arc(sx + 62 + k * 54, groundY - 32, 12, Math.PI, 0);
+                    ctx.fill();
+                }
+
+                // Palm Tree Silhouette
+                ctx.fillStyle = '#451a03';
+                ctx.fillRect(sx + 320, groundY - 82, 8, 82);
+                ctx.fillStyle = '#15803d';
+                ctx.beginPath();
+                ctx.ellipse(sx + 304, groundY - 82, 22, 6, -0.3, 0, Math.PI * 2);
+                ctx.ellipse(sx + 344, groundY - 82, 22, 6, 0.3, 0, Math.PI * 2);
+                ctx.ellipse(sx + 324, groundY - 90, 20, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        } else {
+            // ================================================================
+            // HARD LEVEL: RIGA CHRISTMAS MARKET (DOME SQUARE, TREE & SNOW)
+            // ================================================================
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, viewHeight);
+            skyGrad.addColorStop(0, '#070b19');
+            skyGrad.addColorStop(0.6, '#172554');
+            skyGrad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, viewWidth, viewHeight);
+
+            // Twinkling Winter Stars
+            ctx.fillStyle = '#fef08a';
+            for (let s = 0; s < 28; s++) {
+                const stX = (s * 97 + Math.floor(cameraX * 0.05)) % viewWidth;
+                const stY = (s * 43) % 190 + 16;
+                ctx.fillRect(stX, stY, (s % 2) + 2, (s % 2) + 2);
+            }
+
+            const groundY = 13 * TILE_SIZE;
+
+            // Distant Riga Old Town Skyline & St. Peter's / Dome Spire (0.22x Parallax)
+            const citySpan = 580;
+            const startCity = Math.floor((cameraX * 0.22) / citySpan) * citySpan;
+            for (let cx = startCity; cx < cameraX * 0.22 + viewWidth + citySpan; cx += citySpan) {
+                const sx = Math.floor(cx - cameraX * 0.22);
+
+                // Historic Hanseatic Stepped-Gable Guild Houses
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(sx + 40, groundY - 95, 64, 95);
+                // Stepped Gable Roof
+                ctx.fillRect(sx + 48, groundY - 107, 48, 12);
+                ctx.fillRect(sx + 56, groundY - 119, 32, 12);
+                ctx.fillRect(sx + 66, groundY - 130, 12, 11);
+
+                // House of the Blackheads Brick Facade
+                ctx.fillStyle = '#7f1d1d';
+                ctx.fillRect(sx + 112, groundY - 105, 76, 105);
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillRect(sx + 120, groundY - 118, 60, 13);
+                ctx.fillRect(sx + 130, groundY - 132, 40, 14);
+                ctx.fillRect(sx + 142, groundY - 144, 16, 12);
+
+                // Iconic Riga Cathedral / St. Peter's Baroque Spire
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(sx + 230, groundY - 120, 44, 120);
+                ctx.fillStyle = '#0f766e'; // Copper-green spire
+                ctx.beginPath();
+                ctx.moveTo(sx + 232, groundY - 120);
+                ctx.lineTo(sx + 252, groundY - 210);
+                ctx.lineTo(sx + 272, groundY - 120);
+                ctx.closePath();
+                ctx.fill();
+                // Golden Rooster Weathervane on Spire
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(sx + 251, groundY - 220, 2, 10);
+                ctx.fillRect(sx + 248, groundY - 220, 7, 4);
+
+                // Warm Glowing Windows in Old Town Buildings
+                ctx.fillStyle = '#fde047';
+                for (let wy = groundY - 82; wy < groundY - 24; wy += 24) {
+                    ctx.fillRect(sx + 54, wy, 10, 14);
+                    ctx.fillRect(sx + 78, wy, 10, 14);
+                    ctx.fillRect(sx + 128, wy, 12, 14);
+                    ctx.fillRect(sx + 160, wy, 12, 14);
+                }
+            }
+
+            // Mid-ground Dome Square Christmas Tree & Wooden Market Stalls (0.48x Parallax)
+            const marketSpan = 540;
+            const startMkt = Math.floor((cameraX * 0.48) / marketSpan) * marketSpan;
+            for (let mx = startMkt; mx < cameraX * 0.48 + viewWidth + marketSpan; mx += marketSpan) {
+                const sx = Math.floor(mx - cameraX * 0.48);
+
+                // Giant Riga Christmas Tree
+                const treeX = sx + 110;
+                ctx.fillStyle = '#451a03';
+                ctx.fillRect(treeX - 8, groundY - 22, 16, 22);
+                ctx.fillStyle = '#14532d';
+                for (let tier = 0; tier < 4; tier++) {
+                    const w = 88 - tier * 18;
+                    const yBase = groundY - 20 - tier * 24;
+                    ctx.beginPath();
+                    ctx.moveTo(treeX - w / 2, yBase);
+                    ctx.lineTo(treeX, yBase - 34);
+                    ctx.lineTo(treeX + w / 2, yBase);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                // Golden Star on Top
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(treeX, groundY - 128, 7, 0, Math.PI * 2);
+                ctx.fill();
+                // Festive Ornaments on Tree
+                const ornaments = [
+                    { dx: -18, dy: -32, c: '#ef4444' },
+                    { dx: 14, dy: -38, c: '#fbbf24' },
+                    { dx: -10, dy: -60, c: '#38bdf8' },
+                    { dx: 12, dy: -66, c: '#ef4444' },
+                    { dx: 0, dy: -90, c: '#fbbf24' }
+                ];
+                ornaments.forEach(o => {
+                    ctx.fillStyle = o.c;
+                    ctx.fillRect(treeX + o.dx, groundY + o.dy, 5, 5);
+                });
+
+                // Wooden Christmas Market Stall (Piparkūkas & Karstvīns Booth)
+                const stallX = sx + 260;
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(stallX, groundY - 46, 96, 46);
+                // Warm Glowing Counter Window
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(stallX + 10, groundY - 36, 76, 18);
+                // Snow-Covered Striped Awning Roof
+                ctx.fillStyle = '#b91c1c';
+                ctx.beginPath();
+                ctx.moveTo(stallX - 8, groundY - 46);
+                ctx.lineTo(stallX + 48, groundY - 72);
+                ctx.lineTo(stallX + 104, groundY - 46);
+                ctx.closePath();
+                ctx.fill();
                 ctx.fillStyle = '#ffffff';
-                ctx.fillRect(cx, cy, 68, 22);
-                ctx.fillRect(cx + 12, cy - 12, 44, 16);
-                ctx.fillStyle = '#a4e4fc';
-                ctx.fillRect(cx + 4, cy + 18, 60, 4);
+                ctx.fillRect(stallX - 8, groundY - 48, 112, 5);
+
+                // Overhead String Lights between Tree & Stall
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(treeX + 20, groundY - 85);
+                ctx.quadraticCurveTo(treeX + 90, groundY - 62, stallX, groundY - 56);
+                ctx.stroke();
+                for (let b = 0; b < 5; b++) {
+                    ctx.fillStyle = b % 2 === 0 ? '#fde047' : '#f87171';
+                    ctx.fillRect(treeX + 34 + b * 24, groundY - 70 + (b === 2 ? 4 : 0), 4, 4);
+                }
             }
         }
     }
@@ -1514,32 +2233,68 @@ class Level {
     }
 
     drawSingleTile(ctx, tile, x, y, row, globalTick) {
-        const isUnderground = this.theme === 'underground';
+        const theme = this.theme;
 
         switch (tile) {
-            case 'G': // Ground Block
-                ctx.fillStyle = isUnderground ? '#1c6ea4' : '#c84c0c';
-                ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.fillStyle = isUnderground ? '#74d4ff' : '#fcbcb0';
-                ctx.fillRect(x + 2, y + 2, TILE_SIZE - 4, 3);
-                ctx.strokeStyle = '#000000';
+            case 'G': // Ground Paving (Italy Travertine | India Red Sandstone | Riga Snowy Cobbles)
+                if (theme === 'italy') {
+                    ctx.fillStyle = '#d6c3a5';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#f5ebd6';
+                    ctx.fillRect(x, y, TILE_SIZE, 5);
+                    ctx.strokeStyle = '#7c6548';
+                } else if (theme === 'india') {
+                    ctx.fillStyle = '#b45309';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(x, y, TILE_SIZE, 5);
+                    ctx.strokeStyle = '#451a03';
+                } else {
+                    // Riga Snowy Cobblestone
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#f8fafc'; // Thick Snow Cap
+                    ctx.fillRect(x, y, TILE_SIZE, 6);
+                    ctx.fillStyle = '#bae6fd'; // Ice Sheen
+                    ctx.fillRect(x + 4, y + 6, TILE_SIZE - 8, 2);
+                    ctx.strokeStyle = '#1e293b';
+                }
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
                 ctx.beginPath();
-                ctx.moveTo(x + 16, y);
-                ctx.lineTo(x + 16, y + 16);
                 ctx.moveTo(x, y + 16);
-                ctx.lineTo(x + 32, y + 16);
+                ctx.lineTo(x + TILE_SIZE, y + 16);
+                ctx.moveTo(x + 16, y + 6);
+                ctx.lineTo(x + 16, y + 16);
+                ctx.moveTo(x + 8, y + 16);
+                ctx.lineTo(x + 8, y + 32);
+                ctx.moveTo(x + 24, y + 16);
+                ctx.lineTo(x + 24, y + 32);
                 ctx.stroke();
                 break;
 
-            case 'B': // Brick Block
-                ctx.fillStyle = isUnderground ? '#235789' : '#b83700';
-                ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.fillStyle = isUnderground ? '#63a4ff' : '#fcbcb0';
-                ctx.fillRect(x, y, TILE_SIZE, 2);
-                ctx.fillRect(x, y + 16, TILE_SIZE, 2);
-                ctx.fillStyle = '#000000';
+            case 'B': // Masonry Brick (Italy Terracotta | India Agra Brick | Riga Timber & Snow)
+                if (theme === 'italy') {
+                    ctx.fillStyle = '#b84a27';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#e07a5f';
+                    ctx.fillRect(x, y, TILE_SIZE, 3);
+                    ctx.fillRect(x, y + 16, TILE_SIZE, 2);
+                    ctx.fillStyle = '#5e2110';
+                } else if (theme === 'india') {
+                    ctx.fillStyle = '#9a3412';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#f97316';
+                    ctx.fillRect(x, y, TILE_SIZE, 3);
+                    ctx.fillRect(x, y + 16, TILE_SIZE, 2);
+                    ctx.fillStyle = '#431407';
+                } else {
+                    ctx.fillStyle = '#7c2d12';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#ffffff'; // Snow dusting on top
+                    ctx.fillRect(x, y, TILE_SIZE, 4);
+                    ctx.fillStyle = '#451a03';
+                }
                 ctx.fillRect(x, y + 14, TILE_SIZE, 2);
                 ctx.fillRect(x, y + 30, TILE_SIZE, 2);
                 ctx.fillRect(x + 15, y, 2, 16);
@@ -1549,124 +2304,197 @@ class Level {
 
             case '?':
             case 'M':
-            case 'U': // Mystery Block
+            case 'U': // Ornate Mystery Block (Gold | Saffron Jewel | Festive Gift Box)
                 const pulse = Math.floor(globalTick / 14) % 3;
-                ctx.fillStyle = pulse === 0 ? '#fbd000' : (pulse === 1 ? '#e69c24' : '#c84c0c');
-                ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.strokeStyle = '#000000';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
-                // Corner rivets
-                ctx.fillStyle = '#000000';
-                ctx.fillRect(x + 4, y + 4, 2, 2);
-                ctx.fillRect(x + 26, y + 4, 2, 2);
-                ctx.fillRect(x + 4, y + 26, 2, 2);
-                ctx.fillRect(x + 26, y + 26, 2, 2);
-                // Question mark
-                ctx.fillStyle = '#6b2800';
-                ctx.font = 'bold 18px "Press Start 2P", monospace';
-                ctx.fillText('?', x + 8, y + 25);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillText('?', x + 7, y + 24);
+                if (theme === 'riga') {
+                    // Red & Gold Christmas Gift Block
+                    ctx.fillStyle = pulse === 0 ? '#dc2626' : (pulse === 1 ? '#b91c1c' : '#991b1b');
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#facc15'; // Gold Ribbon
+                    ctx.fillRect(x + 13, y, 6, TILE_SIZE);
+                    ctx.fillRect(x, y + 13, TILE_SIZE, 6);
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+                } else {
+                    ctx.fillStyle = pulse === 0 ? '#f4c430' : (pulse === 1 ? '#e0a919' : '#c68b12');
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.strokeStyle = '#5c3a00';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+                    ctx.strokeStyle = '#fff3b0';
+                    ctx.strokeRect(x + 4, y + 4, TILE_SIZE - 8, TILE_SIZE - 8);
+                    ctx.fillStyle = '#4a2c00';
+                    ctx.font = 'bold 16px "Press Start 2P", monospace';
+                    ctx.fillText('?', x + 9, y + 24);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText('?', x + 8, y + 23);
+                }
                 break;
 
-            case 'E': // Empty Used Block
-                ctx.fillStyle = '#8d6e63';
+            case 'E': // Used Block
+                ctx.fillStyle = theme === 'riga' ? '#64748b' : '#9c8c74';
                 ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.strokeStyle = '#000000';
+                ctx.strokeStyle = '#1e293b';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
-                ctx.fillStyle = '#3e2723';
-                ctx.fillRect(x + 4, y + 4, 2, 2);
-                ctx.fillRect(x + 26, y + 4, 2, 2);
-                ctx.fillRect(x + 4, y + 26, 2, 2);
-                ctx.fillRect(x + 26, y + 26, 2, 2);
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(x + 5, y + 5, 3, 3);
+                ctx.fillRect(x + 24, y + 5, 3, 3);
+                ctx.fillRect(x + 5, y + 24, 3, 3);
+                ctx.fillRect(x + 24, y + 24, 3, 3);
                 break;
 
-            case 'S': // Hard Stair Block
-                ctx.fillStyle = isUnderground ? '#457b9d' : '#d86818';
+            case 'S': // Stair Pedestal Block (Carrara Marble | Carved Sandstone | Frosted Granite)
+                ctx.fillStyle = theme === 'italy' ? '#ebe4d5' : (theme === 'india' ? '#fcd34d' : '#cbd5e1');
                 ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(x + 2, y + 2, TILE_SIZE - 4, 3);
                 ctx.fillRect(x + 2, y + 2, 3, TILE_SIZE - 4);
-                ctx.strokeStyle = '#000000';
+                ctx.fillStyle = theme === 'italy' ? '#b8ad98' : (theme === 'india' ? '#d97706' : '#94a3b8');
+                ctx.fillRect(x + 6, y + 6, TILE_SIZE - 12, TILE_SIZE - 12);
+                ctx.strokeStyle = '#1e293b';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
                 break;
 
             case '[':
-            case 'P': // Pipe Top Left
-                ctx.fillStyle = '#00a800';
+            case 'P': // Pillar / Pipe Top Left
+                ctx.fillStyle = theme === 'italy' ? '#f2eadc' : (theme === 'india' ? '#f59e0b' : '#15803d');
                 ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.fillStyle = '#80d010';
-                ctx.fillRect(x + 4, y + 2, 8, TILE_SIZE - 4);
-                ctx.strokeStyle = '#000000';
+                ctx.fillStyle = theme === 'riga' ? '#ffffff' : '#fef3c7';
+                ctx.fillRect(x + 2, y + 2, TILE_SIZE - 2, 6);
+                ctx.strokeStyle = '#1c1714';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x + 1, y + 1, TILE_SIZE, TILE_SIZE - 2);
                 break;
 
             case ']':
-            case 'p': // Pipe Top Right
-                ctx.fillStyle = '#00a800';
+            case 'p': // Pillar / Pipe Top Right
+                ctx.fillStyle = theme === 'italy' ? '#f2eadc' : (theme === 'india' ? '#f59e0b' : '#15803d');
                 ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.fillStyle = '#005800';
-                ctx.fillRect(x + 18, y + 2, 10, TILE_SIZE - 4);
-                ctx.strokeStyle = '#000000';
+                ctx.fillStyle = theme === 'riga' ? '#ffffff' : '#fef3c7';
+                ctx.fillRect(x, y + 2, TILE_SIZE - 2, 6);
+                ctx.fillStyle = theme === 'italy' ? '#c4b49a' : (theme === 'india' ? '#b45309' : '#14532d');
+                ctx.fillRect(x + 16, y + 8, 14, TILE_SIZE - 10);
+                ctx.strokeStyle = '#1c1714';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(x - 1, y + 1, TILE_SIZE, TILE_SIZE - 2);
                 break;
 
-            case '{': // Pipe Body Left
-                ctx.fillStyle = '#00a800';
+            case '{': // Pillar / Pipe Shaft Left
+                ctx.fillStyle = theme === 'italy' ? '#ede3d1' : (theme === 'india' ? '#d97706' : '#16a34a');
                 ctx.fillRect(x + 3, y, TILE_SIZE - 3, TILE_SIZE);
-                ctx.fillStyle = '#80d010';
-                ctx.fillRect(x + 7, y, 7, TILE_SIZE);
-                ctx.fillStyle = '#000000';
+                ctx.fillStyle = theme === 'italy' ? '#ffffff' : (theme === 'india' ? '#fde68a' : '#86efac');
+                ctx.fillRect(x + 7, y, 5, TILE_SIZE);
+                ctx.fillStyle = '#1c1714';
                 ctx.fillRect(x + 2, y, 2, TILE_SIZE);
                 break;
 
-            case '}': // Pipe Body Right
-                ctx.fillStyle = '#00a800';
+            case '}': // Pillar / Pipe Shaft Right
+                ctx.fillStyle = theme === 'italy' ? '#ede3d1' : (theme === 'india' ? '#d97706' : '#16a34a');
                 ctx.fillRect(x, y, TILE_SIZE - 3, TILE_SIZE);
-                ctx.fillStyle = '#005800';
-                ctx.fillRect(x + 16, y, 10, TILE_SIZE);
-                ctx.fillStyle = '#000000';
+                ctx.fillStyle = theme === 'italy' ? '#9e8e76' : (theme === 'india' ? '#92400e' : '#14532d');
+                ctx.fillRect(x + 21, y, 7, TILE_SIZE);
+                ctx.fillStyle = '#1c1714';
                 ctx.fillRect(x + TILE_SIZE - 4, y, 2, TILE_SIZE);
                 break;
 
-            case 'C': // Floating Coin
+            case 'C': // Floating Gold Coin
                 const bob = Math.sin(globalTick * 0.12) * 3;
                 drawPixelMatrix(ctx, SPRITES.coin, x + 5, y + 4 + bob, 22, 24);
                 break;
 
-            case 'F': // Flagpole
-                ctx.fillStyle = '#80d010';
+            case 'F': // National Flagpole (Italy | India | Latvia)
+                ctx.fillStyle = '#d4af37';
                 ctx.fillRect(x + 14, y, 4, TILE_SIZE);
                 if (row === 7) {
-                    // Top Ball & Flag
                     ctx.fillStyle = '#fbd000';
                     ctx.beginPath();
                     ctx.arc(x + 16, y, 7, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.moveTo(x + 14, y + 8);
-                    ctx.lineTo(x - 18, y + 20);
-                    ctx.lineTo(x + 14, y + 32);
-                    ctx.fill();
+
+                    if (theme === 'italy') {
+                        // Italian Tricolore (Vertical Green / White / Red)
+                        ctx.fillStyle = '#009246';
+                        ctx.fillRect(x - 16, y + 6, 10, 18);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(x - 6, y + 6, 10, 18);
+                        ctx.fillStyle = '#ce2b37';
+                        ctx.fillRect(x + 4, y + 6, 10, 18);
+                    } else if (theme === 'india') {
+                        // Indian Tiranga (Horizontal Saffron / White + Chakra / Green)
+                        ctx.fillStyle = '#ff9933';
+                        ctx.fillRect(x - 16, y + 6, 30, 6);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(x - 16, y + 12, 30, 6);
+                        ctx.fillStyle = '#138808';
+                        ctx.fillRect(x - 16, y + 18, 30, 6);
+                        ctx.fillStyle = '#000080';
+                        ctx.fillRect(x - 2, y + 13, 4, 4);
+                    } else {
+                        // Latvian Flag (Carmine Red / White / Carmine Red)
+                        ctx.fillStyle = '#9e3039';
+                        ctx.fillRect(x - 16, y + 6, 30, 7);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(x - 16, y + 13, 30, 4);
+                        ctx.fillStyle = '#9e3039';
+                        ctx.fillRect(x - 16, y + 17, 30, 7);
+                    }
+                    ctx.strokeStyle = '#1c1714';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x - 16, y + 6, 30, 18);
                 }
                 break;
 
-            case 'K': // End Castle
-                ctx.fillStyle = '#c84c0c';
-                ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                ctx.strokeStyle = '#000000';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(x, y, TILE_SIZE, TILE_SIZE);
-                if (row === 9) {
-                    // Battlements
-                    ctx.fillStyle = this.bgColor;
-                    ctx.fillRect(x + 8, y, 16, 10);
+            case 'K': // Goal Landmark (Italian Palazzo | Indian Palace | Riga Festive Chalet)
+                if (theme === 'italy') {
+                    ctx.fillStyle = '#e8c37d';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#3d2c1e';
+                    ctx.fillRect(x + 9, y + 10, 14, 16);
+                    ctx.beginPath();
+                    ctx.arc(x + 16, y + 10, 7, Math.PI, 0);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff8eb';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+                    if (row === 9) {
+                        ctx.fillStyle = '#b84a27';
+                        ctx.fillRect(x - 2, y - 6, TILE_SIZE + 4, 8);
+                    }
+                } else if (theme === 'india') {
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(x + 9, y + 10, 14, 16);
+                    ctx.beginPath();
+                    ctx.arc(x + 16, y + 10, 7, Math.PI, 0);
+                    ctx.fill();
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+                    if (row === 9) {
+                        // Golden Dome Cap
+                        ctx.fillStyle = '#f59e0b';
+                        ctx.beginPath();
+                        ctx.arc(x + 16, y, 14, Math.PI, 0);
+                        ctx.fill();
+                    }
+                } else {
+                    // Riga Festive Guild House
+                    ctx.fillStyle = '#991b1b';
+                    ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    ctx.fillStyle = '#fef08a';
+                    ctx.fillRect(x + 9, y + 9, 14, 14);
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x + 1, y + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+                    if (row === 9) {
+                        // Snowy Roof Cap
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.fillRect(x - 2, y - 6, TILE_SIZE + 4, 8);
+                    }
                 }
                 break;
         }
@@ -1674,33 +2502,71 @@ class Level {
 }
 
 // ============================================================================
-// 6. MAIN GAME ENGINE & STATE CONTROLLER
+// 6. MAIN GAME ENGINE & CONTROLLER
 // ============================================================================
 class GameEngine {
     constructor() {
         this.canvas = document.getElementById('gameCanvas');
         this.ctx = this.canvas.getContext('2d');
+
+        // Logical Retro Resolution (16:10 aspect ratio matching 15 rows of 32px)
         this.viewWidth = 768;
         this.viewHeight = 480;
         this.canvas.width = this.viewWidth;
         this.canvas.height = this.viewHeight;
+        this.ctx.imageSmoothingEnabled = false;
 
-        this.state = 'START'; // START, PLAYING, PAUSED, GAMEOVER, VICTORY
+        this.state = 'START'; // 'START', 'PLAYING', 'PAUSED', 'GAMEOVER', 'VICTORY'
         this.score = 0;
         this.coins = 0;
         this.lives = 3;
-        this.levelIndex = 0;
         this.timeLeft = 400;
         this.timeAccumulator = 0;
         this.globalTick = 0;
         this.cameraX = 0;
 
+        this.levelIndex = 0;
         this.level = null;
         this.player = null;
         this.enemies = [];
         this.items = [];
         this.particles = [];
         this.floatingTexts = [];
+        this.snowflakes = Array.from({ length: 75 }, () => ({
+            x: Math.random() * 768,
+            y: Math.random() * 480,
+            r: Math.random() * 2.5 + 1.5,
+            vy: Math.random() * 1.3 + 0.7,
+            vx: Math.random() * 0.8 - 0.4
+        }));
+
+        // Vintage Home Page Story Attract State
+        this.storyChapters = [
+            {
+                title: "PROLOGUE: THE STOLEN STARS",
+                text: "KING KOOPA SWOOPED DOWN AND SCATTERED THE 3 WORLD STARS ACROSS THE GLOBE!",
+                themeIdx: 0
+            },
+            {
+                title: "WORLD 1-1: ITALY (EASY)",
+                text: "BEGIN YOUR QUEST AMONG SUNLIT ROMAN AQUEDUCTS, CYPRESS HILLS & MARBLE COLUMNS.",
+                themeIdx: 0
+            },
+            {
+                title: "WORLD 2-1: INDIA (MEDIUM)",
+                text: "CROSS GOLDEN SUNSET RAMPARTS & TAJ MAHAL DOMES WHILE DODGING FAST PATROLS.",
+                themeIdx: 1
+            },
+            {
+                title: "WORLD 3-1: RIGA XMAS (HARD)",
+                text: "BRAVE ICY COBBLESTONES & FALLING SNOW AT RIGA CHRISTMAS MARKET TO WIN!",
+                themeIdx: 2
+            }
+        ];
+        this.storyIndex = 0;
+        this.storyCharCount = 0;
+        this.storyHoldTimer = 0;
+        this.attractCamX = 0;
 
         this.input = {
             left: false,
@@ -1710,8 +2576,9 @@ class GameEngine {
             run: false
         };
 
+        // Bind Touch & Mouse Controls with Multi-Touch Pointer Sliding
         this.bindInputs();
-        this.loadLevel(0, false);
+        this.goHome();
     }
 
     bindInputs() {
@@ -1719,6 +2586,10 @@ class GameEngine {
         window.addEventListener('keydown', (e) => {
             if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
                 e.preventDefault();
+            }
+            if (e.code === 'Enter' && this.state === 'START') {
+                this.startNewGame(0);
+                return;
             }
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.input.left = true;
             if (e.code === 'ArrowRight' || e.code === 'KeyD') this.input.right = true;
@@ -1736,52 +2607,150 @@ class GameEngine {
             if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyZ') this.input.run = false;
         });
 
-        // Touch & Mouse Controls Helper
-        const bindTouchBtn = (id, key) => {
-            const el = document.getElementById(id);
-            const press = (e) => {
-                e.preventDefault();
-                this.input[key] = true;
-                el.classList.add('pressed');
-            };
-            const release = (e) => {
-                e.preventDefault();
-                this.input[key] = false;
-                el.classList.remove('pressed');
-            };
-            el.addEventListener('touchstart', press, { passive: false });
-            el.addEventListener('touchend', release, { passive: false });
-            el.addEventListener('mousedown', press);
-            el.addEventListener('mouseup', release);
-            el.addEventListener('mouseleave', release);
+        // Multi-touch Pointer Tracker (supports sliding thumb across D-Pad & simultaneous B + A)
+        const activePointers = new Map(); // pointerId -> { key, el }
+
+        const setControlState = (key, el, active) => {
+            this.input[key] = active;
+            if (el) {
+                el.classList.toggle('pressed', active);
+            }
         };
 
-        bindTouchBtn('touch-left', 'left');
-        bindTouchBtn('touch-right', 'right');
-        bindTouchBtn('touch-down', 'down');
-        bindTouchBtn('touch-jump', 'jump');
-        bindTouchBtn('touch-run', 'run');
+        const syncPointerToElement = (pointerId, clientX, clientY) => {
+            const target = document.elementFromPoint(clientX, clientY);
+            const btn = target ? target.closest('.touch-btn') : null;
+            const prev = activePointers.get(pointerId);
+
+            if (prev && prev.el !== btn) {
+                setControlState(prev.key, prev.el, false);
+                activePointers.delete(pointerId);
+            }
+
+            if (btn && btn.dataset.key) {
+                const key = btn.dataset.key;
+                activePointers.set(pointerId, { key, el: btn });
+                setControlState(key, btn, true);
+            }
+        };
+
+        const touchZone = document.getElementById('touch-controls');
+
+        touchZone.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('.touch-btn');
+            if (!btn || !btn.dataset.key) return;
+            e.preventDefault();
+            audio.init();
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+            syncPointerToElement(e.pointerId, e.clientX, e.clientY);
+        });
+
+        touchZone.addEventListener('pointermove', (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            e.preventDefault();
+            syncPointerToElement(e.pointerId, e.clientX, e.clientY);
+        });
+
+        const releasePointer = (e) => {
+            const prev = activePointers.get(e.pointerId);
+            if (prev) {
+                setControlState(prev.key, prev.el, false);
+                activePointers.delete(e.pointerId);
+            }
+        };
+
+        touchZone.addEventListener('pointerup', releasePointer);
+        touchZone.addEventListener('pointercancel', releasePointer);
+
+        // Adaptive Control Guide Text for Touch vs Keyboard Devices
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+        if (isTouchDevice) {
+            document.getElementById('controls-guide-text').innerHTML = `
+                <div><span class="key-badge">◀</span> <span class="key-badge">▶</span> Slide Thumb to Move &nbsp;|&nbsp; <span class="key-badge">▼</span> Enter Pipe</div>
+                <div><span class="key-badge">A</span> Tap/Hold Jump &nbsp;|&nbsp; <span class="key-badge">B</span> Hold to Sprint</div>
+            `;
+        }
+
+        // Toggle On-Screen Pad Button (useful on touchscreen laptops or testing)
+        const padBtn = document.getElementById('btn-pad');
+        padBtn.addEventListener('click', () => {
+            const isDesktopFine = window.matchMedia('(pointer: fine) and (min-width: 901px)').matches;
+            if (isDesktopFine) {
+                touchZone.classList.toggle('force-visible');
+                document.body.classList.toggle('show-pad');
+            } else {
+                touchZone.classList.toggle('deck-hidden');
+            }
+        });
+
+        // Dismiss Rotate Hint Banner
+        document.getElementById('btn-dismiss-rotate').addEventListener('click', () => {
+            document.getElementById('rotate-hint').classList.add('dismissed');
+        });
 
         // UI Overlay Buttons
-        document.getElementById('btn-start').addEventListener('click', () => this.startNewGame());
-        document.getElementById('btn-play-again').addEventListener('click', () => this.startNewGame());
+        document.getElementById('btn-home').addEventListener('click', () => this.goHome());
+        document.getElementById('btn-pause-home').addEventListener('click', () => this.goHome());
+        document.getElementById('btn-end-home').addEventListener('click', () => this.goHome());
+        document.getElementById('btn-start').addEventListener('click', () => this.startNewGame(0));
+        document.getElementById('btn-start-easy').addEventListener('click', () => this.startNewGame(0));
+        document.getElementById('btn-start-medium').addEventListener('click', () => this.startNewGame(1));
+        document.getElementById('btn-start-hard').addEventListener('click', () => this.startNewGame(2));
+        document.getElementById('btn-play-again').addEventListener('click', () => this.startNewGame(0));
         document.getElementById('btn-resume').addEventListener('click', () => this.togglePause());
         document.getElementById('btn-pause').addEventListener('click', () => this.togglePause());
-        document.getElementById('btn-restart').addEventListener('click', () => this.startNewGame());
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            if (this.state === 'START') {
+                this.startNewGame(0);
+            } else {
+                this.startNewGame(this.levelIndex);
+            }
+        });
 
         const muteBtn = document.getElementById('btn-mute');
         muteBtn.addEventListener('click', () => {
             const muted = audio.toggleMute();
-            muteBtn.textContent = muted ? '🔇 SFX: OFF' : '🔊 SFX: ON';
+            muteBtn.textContent = muted ? '🔇 OFF' : '🔊 ON';
         });
     }
 
-    startNewGame() {
+    goHome() {
+        audio.stopBGM();
+        this.state = 'START';
+        this.score = 0;
+        this.coins = 0;
+        this.lives = 3;
+        this.storyIndex = 0;
+        this.storyCharCount = 0;
+        this.storyHoldTimer = 0;
+        this.attractCamX = 0;
+        this.loadLevel(0, false);
+        this.hideAllModals();
+        document.getElementById('start-screen').classList.remove('hidden');
+        const brandEl = document.getElementById('brand-label');
+        if (brandEl) brandEl.textContent = '🍄 SUPER WORLD BROS';
+        this.updateStoryUI();
+    }
+
+    updateStoryUI() {
+        const chapter = this.storyChapters[this.storyIndex];
+        const chEl = document.getElementById('story-chapter');
+        const pgEl = document.getElementById('story-page');
+        const txtEl = document.getElementById('story-text');
+        if (!chEl || !pgEl || !txtEl) return;
+
+        chEl.textContent = chapter.title;
+        pgEl.textContent = `${this.storyIndex + 1}/${this.storyChapters.length}`;
+        const visibleText = chapter.text.slice(0, this.storyCharCount);
+        txtEl.innerHTML = `${visibleText}<span class="story-cursor">▼</span>`;
+    }
+
+    startNewGame(startIdx = 0) {
         audio.init();
         this.score = 0;
         this.coins = 0;
         this.lives = 3;
-        this.loadLevel(0, false);
+        this.loadLevel(startIdx, false);
         this.state = 'PLAYING';
         this.hideAllModals();
         audio.startBGM();
@@ -1820,10 +2789,18 @@ class GameEngine {
             this.player.width = 26;
         }
 
-        this.enemies = raw.enemies.map(e => new Enemy(e.type, e.x * TILE_SIZE, e.y * TILE_SIZE));
+        // Difficulty-scaled enemy speed (Easy 1.0x, Medium 1.25x, Hard 1.55x)
+        const speedMult = idx === 0 ? 1.0 : (idx === 1 ? 1.25 : 1.55);
+        this.enemies = raw.enemies.map(e => new Enemy(e.type, e.x * TILE_SIZE, e.y * TILE_SIZE, speedMult));
         this.items = [];
         this.particles = [];
         this.floatingTexts = [];
+
+        const brandEl = document.getElementById('brand-label');
+        if (brandEl) {
+            const icons = ['🇮🇹 ITALY (EASY)', '🇮🇳 INDIA (MED)', '🇱🇻 RIGA XMAS (HARD)'];
+            brandEl.textContent = icons[idx] || '🌍 SUPER WORLD BROS';
+        }
     }
 
     onPlayerDied() {
@@ -2059,6 +3036,49 @@ class GameEngine {
 
     update() {
         this.globalTick++;
+
+        // Vintage Home Page Live Story Attract Animation
+        if (this.state === 'START') {
+            this.attractCamX += 1.4;
+            const maxAttract = (this.level.width * TILE_SIZE) - this.viewWidth - 120;
+            if (this.attractCamX > maxAttract) this.attractCamX = 0;
+            this.cameraX = this.attractCamX;
+
+            const chapter = this.storyChapters[this.storyIndex];
+            if (this.storyCharCount < chapter.text.length) {
+                if (this.globalTick % 2 === 0) {
+                    this.storyCharCount++;
+                    this.updateStoryUI();
+                }
+            } else {
+                this.storyHoldTimer++;
+                if (this.storyHoldTimer > 170) {
+                    this.storyHoldTimer = 0;
+                    this.storyCharCount = 0;
+                    this.storyIndex = (this.storyIndex + 1) % this.storyChapters.length;
+                    const nextThemeIdx = this.storyChapters[this.storyIndex].themeIdx;
+                    if (this.levelIndex !== nextThemeIdx) {
+                        this.loadLevel(nextThemeIdx, false);
+                        const brandEl = document.getElementById('brand-label');
+                        if (brandEl) brandEl.textContent = '🍄 SUPER WORLD BROS';
+                    }
+                    this.updateStoryUI();
+                }
+            }
+
+            if (this.level && this.level.theme === 'riga') {
+                for (const sf of this.snowflakes) {
+                    sf.y += sf.vy;
+                    sf.x += sf.vx + Math.sin(this.globalTick * 0.03 + sf.y * 0.02) * 0.35;
+                    if (sf.y > this.viewHeight) {
+                        sf.y = -4;
+                        sf.x = Math.random() * this.viewWidth;
+                    }
+                }
+            }
+            return;
+        }
+
         if (this.state !== 'PLAYING') return;
 
         // Countdown timer
@@ -2107,6 +3127,20 @@ class GameEngine {
             ft.timer--;
             if (ft.timer <= 0) this.floatingTexts.splice(i, 1);
         }
+
+        // Update snowfall in Riga Christmas Market
+        if (this.level && this.level.theme === 'riga') {
+            for (const sf of this.snowflakes) {
+                sf.y += sf.vy;
+                sf.x += sf.vx + Math.sin(this.globalTick * 0.03 + sf.y * 0.02) * 0.35;
+                if (sf.y > this.viewHeight) {
+                    sf.y = -4;
+                    sf.x = Math.random() * this.viewWidth;
+                }
+                if (sf.x < 0) sf.x += this.viewWidth;
+                if (sf.x > this.viewWidth) sf.x -= this.viewWidth;
+            }
+        }
     }
 
     drawHUD() {
@@ -2118,16 +3152,16 @@ class GameEngine {
         ctx.shadowOffsetY = 2;
 
         // MARIO & SCORE
-        ctx.fillText('MARIO', 36, 28);
-        ctx.fillText(String(this.score).padStart(6, '0'), 36, 48);
+        ctx.fillText('MARIO', 28, 28);
+        ctx.fillText(String(this.score).padStart(6, '0'), 28, 48);
 
         // COINS
-        drawPixelMatrix(ctx, SPRITES.coin, 215, 32, 16, 18);
-        ctx.fillText(`x${String(this.coins).padStart(2, '0')}`, 235, 48);
+        drawPixelMatrix(ctx, SPRITES.coin, 192, 32, 16, 18);
+        ctx.fillText(`x${String(this.coins).padStart(2, '0')}`, 212, 48);
 
-        // WORLD
-        ctx.fillText('WORLD', 355, 28);
-        ctx.fillText(` ${this.level.name}`, 362, 48);
+        // WORLD / STAGE
+        ctx.fillText(this.level.difficulty, 315, 28);
+        ctx.fillText(this.level.name, 315, 48);
 
         // TIME
         ctx.fillText('TIME', 515, 28);
@@ -2154,8 +3188,25 @@ class GameEngine {
         // Draw Enemies
         this.enemies.forEach(enemy => enemy.draw(ctx, this.cameraX));
 
-        // Draw Player
-        this.player.draw(ctx, this.cameraX);
+        // Draw Player (or Animated Attract-Mode Demo Hero on Vintage Home Page)
+        if (this.state === 'START') {
+            const demoX = 110;
+            const jumpCycle = Math.sin(this.globalTick * 0.09);
+            const demoY = jumpCycle > 0.55
+                ? (13 * TILE_SIZE - 30 - (jumpCycle - 0.55) * 95)
+                : (13 * TILE_SIZE - 30);
+            const demoSprite = jumpCycle > 0.55
+                ? SPRITES.marioJump
+                : (Math.floor(this.globalTick / 7) % 2 === 0 ? SPRITES.marioRun1 : SPRITES.marioIdle);
+            drawPixelMatrix(ctx, demoSprite, demoX, Math.floor(demoY), 30, 30, false);
+
+            // Chasing Goomba in Attract Animation
+            const goombaX = 48 + Math.sin(this.globalTick * 0.04) * 14;
+            const goombaSpr = Math.floor(this.globalTick / 10) % 2 === 0 ? SPRITES.goomba1 : SPRITES.goomba2;
+            drawPixelMatrix(ctx, goombaSpr, Math.floor(goombaX), 13 * TILE_SIZE - 28, 28, 28, false);
+        } else {
+            this.player.draw(ctx, this.cameraX);
+        }
 
         // Draw Particles (Popping Coins & Brick Debris)
         this.particles.forEach(pt => {
@@ -2164,13 +3215,21 @@ class GameEngine {
             if (pt.type === 'coin') {
                 drawPixelMatrix(ctx, SPRITES.coin, sx, sy, 20, 22);
             } else if (pt.type === 'brick') {
-                ctx.fillStyle = this.level.theme === 'underground' ? '#235789' : '#c84c0c';
+                ctx.fillStyle = this.level.theme === 'riga' ? '#7c2d12' : '#c84c0c';
                 ctx.fillRect(sx, sy, 12, 12);
                 ctx.strokeStyle = '#000';
                 ctx.lineWidth = 1;
                 ctx.strokeRect(sx, sy, 12, 12);
             }
         });
+
+        // Foreground Snowflakes in Riga Christmas Market
+        if (this.level && this.level.theme === 'riga') {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            for (const sf of this.snowflakes) {
+                ctx.fillRect(Math.floor(sf.x), Math.floor(sf.y), Math.ceil(sf.r), Math.ceil(sf.r));
+            }
+        }
 
         // Draw Floating Score Texts
         ctx.font = '11px "Press Start 2P", monospace';
